@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git & GitHub - Comandos Essenciais</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .command-card:hover { transform: translateY(-2px); }
+        .copy-btn:hover { background-color: #374151; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen text-white">
+    <div class="container mx-auto px-6 py-8">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <div class="flex items-center justify-center mb-4">
+                <svg class="w-12 h-12 mr-4 text-orange-400" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+                <h1 class="text-5xl font-bold bg-gradient-to-r from-orange-400 to-pink-400 bg-clip-text text-transparent">
+                    Git & GitHub
+                </h1>
+            </div>
+            <p class="text-xl text-gray-300">Comandos Essenciais - Folha de Consulta Interativa</p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap justify-center gap-4 mb-8">
+            <button onclick="filterCommands('all')" class="filter-btn bg-purple-600 hover:bg-purple-700 px-6 py-2 rounded-full font-medium transition-all duration-200 active-filter">
+                Todos
+            </button>
+            <button onclick="filterCommands('basic')" class="filter-btn bg-gray-600 hover:bg-gray-700 px-6 py-2 rounded-full font-medium transition-all duration-200">
+                Básicos
+            </button>
+            <button onclick="filterCommands('branch')" class="filter-btn bg-gray-600 hover:bg-gray-700 px-6 py-2 rounded-full font-medium transition-all duration-200">
+                Branches
+            </button>
+            <button onclick="filterCommands('remote')" class="filter-btn bg-gray-600 hover:bg-gray-700 px-6 py-2 rounded-full font-medium transition-all duration-200">
+                Remoto
+            </button>
+            <button onclick="filterCommands('advanced')" class="filter-btn bg-gray-600 hover:bg-gray-700 px-6 py-2 rounded-full font-medium transition-all duration-200">
+                Avançados
+            </button>
+        </div>
+
+        <!-- Commands Grid -->
+        <div id="commands-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Basic Commands -->
+            <div class="command-card basic bg-gradient-to-br from-blue-800 to-blue-900 p-6 rounded-xl shadow-lg transition-all duration-300 border border-blue-700">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-blue-200">Inicializar Repositório</h3>
+                    <span class="bg-blue-600 text-xs px-2 py-1 rounded-full">BÁSICO</span>
+                </div>
+                <div class="bg-gray-900 p-3 rounded-lg mb-3 relative">
+                    <code class="text-green-400 text-sm">git init</code>
+                    <button onclick="copyCommand('git init')" class="copy-btn absolute right-2 top-2 bg-gray-700 hover:bg-gray-600 p-1 rounded text-xs">📋</button>
+                </div>
+                <p class="text-gray-300 text-sm">Cria um novo repositório Git no diretório atual</p>
+            </div>
+
+            <div class="command-card basic bg-gradient-to-br from-green-800 to-green-900 p-6 rounded-xl shadow-lg transition-all duration-300 border border-green-700">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-green-200">Clonar Repositório</h3>
+                    <span class="bg-green-600 text-xs px-2 py-1 rounded-full">BÁSICO</span>
+                </div>
+                <div class="bg-gray-900 p-3 rounded-lg mb-3 relative">
+                    <code class="text-green-400 text-sm">git clone [url]</code>
+                    <button onclick="copyCommand('git clone [url]')" class="copy-btn absolute right-2 top-2 bg-gray-700 hover:bg-gray-600 p-1 rounded text-xs">📋</button>
+                </div>
+                <p class="text-gray-300 text-sm">Baixa uma cópia de um repositório remoto</p>
+            </div>
+
+            <div class="command-card basic bg-gradient-to-br from-yellow-800 to-yellow-900 p-6 rounded-xl shadow-lg transition-all duration-300 border border-yellow-700">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-yellow-200">Status do Repositório</h3>
+                    <span class="bg-yellow-600 text-xs px-2 py-1 rounded-full">BÁSICO</span>
+                </div>
+                <div class="bg-gray-900 p-3 rounded-lg mb-3 relative">
+                    <code class="text-green-400 text-sm">git status</code>
+                    <button onclick="copyCommand('git status')" class="copy-btn absolute right-2 top-2 bg-gray-700 hover:bg-gray-600 p-1 rounded text-xs">📋</button>
+                </div>
+                <p class="text-gray-300 text-sm">Mostra o estado atual dos arquivos no repositório</p>
+            </div>
+
+            <div class="command-card basic bg-gradient-to-br from-purple-800 to-purple-900 p-6 rounded-xl shadow-lg transition-all duration-300 border border-purple-700">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-purple-200">Adicionar Arquivos</h3>
+                    <span class="bg-purple-600 text-xs px-2 py-1 rounded-full">BÁSICO</span>
+                </div>
+                <div class="bg-gray-900 p-3 rounded-lg mb-3 relative">
+                    <code class="text-green-400 text-sm">git add .</code>
+                    <button onclick="copyCommand('git add .')" class="copy-btn absolute right-2 top-2 bg-gray-700 hover:bg-gray-600 p-1 rounded text-xs">📋</button>
+                </div>
+                <p class="text-gray-300 text-sm">Adiciona todos os arquivos modificados ao staging</p>
+            </div>
+
+            <div class="command-card basic bg-gradient-to-br from-red-800 to-red-900 p-6 rounded-xl shadow-lg transition-all duration-300 border border-red-700">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-red-200">Fazer Commit</h3>
+                    <span class="bg-red-600 text-xs px-2 py-1 rounded-full">BÁSICO</span>
+                </div>
+                <div class="bg-gray-900 p-3 rounded-lg mb-3 relative">
+                    <code class="text-green-400 text-sm">git commit -m "mensagem"</code>
+                    <button onclick="copyCommand('git commit -m \'mensagem\'')" class="copy-btn absolute right-2 top-2 bg-gray-700 hover:bg-gray-600 p-1 rounded text-xs">📋</button>
+                </div>
+                <p class="text-gray-300 text-sm">Salva as alterações com uma mensagem descritiva</p>
+            </div>
+
+            <div class="command-card basic bg-gradient-to-br from-indigo-800 to-indigo-900 p-6 rounded-xl shadow-lg transition-all duration-300 border border-indigo-700">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-indigo-200">Histórico de Commits</h3>
+                    <span class="bg-indigo-600 text-xs px-2 py-1 rounded-full">BÁSICO</span>
+                </div>
+                <div class="bg-gray-900 p-3 rounded-lg mb-3 relative">
+                    <code class="text-green-400 text-sm">git log --oneline</code>
+                    <button onclick="copyCommand('git log --oneline')" class="copy-btn absolute right-2 top-2 bg-gray-700 hover:bg-gray-600 p-1 rounded text-xs">📋</button>
+                </div>
+                <p class="text-gray-300 text-sm">Mostra o histórico de commits de forma resumida</p>
+            </div>
+
+            <!-- Branch Commands -->
+            <div class="command-card branch bg-gradient-to-br from-teal-800 to-teal-900 p-6 rounded-xl shadow-lg transition-all duration-300 border border-teal-700">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-teal-200">Listar Branches</h3>
+                    <span class="bg-teal-600 text-xs px-2 py-1 rounded-full">BRANCH</span>
+                </div>
+                <div class="bg-gray-900 p-3 rounded-lg mb-3 relative">
+                    <code class="text-green-400 text-sm">git branch</code>
+                    <button onclick="copyCommand('git branch')" class="copy-btn absolute right-2 top-2 bg-gray-700 hover:bg-gray-600 p-1 rounded text-xs">📋</button>
+                </div>
+                <p class="text-gray-300 text-sm">Lista todas as branches locais</p>
+            </div>
+
+            <div class="command-card branch bg-gradient-to-br from-cyan-800 to-cyan-900 p-6 rounded-xl shadow-lg transition-all duration-300 border border-cyan-700">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-cyan-200">Criar Branch</h3>
+                    <span class="bg-cyan-600 text-xs px-2 py-1 rounded-full">BRANCH</span>
+                </div>
+                <div class="bg-gray-900 p-3 rounded-lg mb-3 relative">
+                    <code class="text-green-400 text-sm">git checkout -b [nome]</code>
+                    <button onclick="copyCommand('git checkout -b [nome]')" class="copy-btn absolute right-2 top-2 bg-gray-700 hover:bg-gray-600 p-1 rounded text-xs">📋</button>
+                </div>
+                <p class="text-gray-300 text-sm">Cria e muda para uma nova branch</p>
+            </div>
+
+            <div class="command-card branch bg-gradient-to-br from-emerald-800 to-emerald-900 p-6 rounded-xl shadow-lg transition-all duration-300 border border-emerald-700">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-emerald-200">Trocar Branch</h3>
+                    <span class="bg-emerald-600 text-xs px-2 py-1 rounded-full">BRANCH</span>
+                </div>
+                <div class="bg-gray-900 p-3 rounded-lg mb-3 relative">
+                    <code class="text-green-400 text-sm">git checkout [nome]</code>
+                    <button onclick="copyCommand('git checkout [nome]')" class="copy-btn absolute right-2 top-2 bg-gray-700 hover:bg-gray-600 p-1 rounded text-xs">📋</button>
+                </div>
+                <p class="text-gray-300 text-sm">Muda para uma branch existente</p>
+            </div>
+
+            <div class="command-card branch bg-gradient-to-br from-lime-800 to-lime-900 p-6 rounded-xl shadow-lg transition-all duration-300 border border-lime-700">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-lime-200">Fazer Merge</h3>
+                    <span class="bg-lime-600 text-xs px-2 py-1 rounded-full">BRANCH</span>
+                </div>
+                <div class="bg-gray-900 p-3 rounded-lg mb-3 relative">
+                    <code class="text-green-400 text-sm">git merge [branch]</code>
+                    <button onclick="copyCommand('git merge [branch]')" class="copy-btn absolute right-2 top-2 bg-gray-700 hover:bg-gray-600 p-1 rounded text-xs">📋</button>
+                </div>
+                <p class="text-gray-300 text-sm">Mescla uma branch com a branch atual</p>
+            </div>
+
+            <!-- Remote Commands -->
+            <div class="command-card remote bg-gradient-to-br from-orange-800 to-orange-900 p-6 rounded-xl shadow-lg transition-all duration-300 border border-orange-700">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-orange-200">Enviar para GitHub</h3>
+                    <span class="bg-orange-600 text-xs px-2 py-1 rounded-full">REMOTO</span>
+                </div>
+                <div class="bg-gray-900 p-3 rounded-lg mb-3 relative">
+                    <code class="text-green-400 text-sm">git push origin main</code>
+                    <button onclick="copyCommand('git push origin main')" class="copy-btn absolute right-2 top-2 bg-gray-700 hover:bg-gray-600 p-1 rounded text-xs">📋</button>
+                </div>
+                <p class="text-gray-300 text-sm">Envia commits para o repositório remoto</p>
+            </div>
+
+            <div class="command-card remote bg-gradient-to-br from-pink-800 to-pink-900 p-6 rounded-xl shadow-lg transition-all duration-300 border border-pink-700">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-pink-200">Baixar Atualizações</h3>
+                    <span class="bg-pink-600 text-xs px-2 py-1 rounded-full">REMOTO</span>
+                </div>
+                <div class="bg-gray-900 p-3 rounded-lg mb-3 relative">
+                    <code class="text-green-400 text-sm">git pull origin main</code>
+                    <button onclick="copyCommand('git pull origin main')" class="copy-btn absolute right-2 top-2 bg-gray-700 hover:bg-gray-600 p-1 rounded text-xs">📋</button>
+                </div>
+                <p class="text-gray-300 text-sm">Baixa e mescla atualizações do repositório remoto</p>
+            </div>
+
+            <div class="command-card remote bg-gradient-to-br from-violet-800 to-violet-900 p-6 rounded-xl shadow-lg transition-all duration-300 border border-violet-700">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-violet-200">Adicionar Remoto</h3>
+                    <span class="bg-violet-600 text-xs px-2 py-1 rounded-full">REMOTO</span>
+                </div>
+                <div class="bg-gray-900 p-3 rounded-lg mb-3 relative">
+                    <code class="text-green-400 text-sm">git remote add origin [url]</code>
+                    <button onclick="copyCommand('git remote add origin [url]')" class="copy-btn absolute right-2 top-2 bg-gray-700 hover:bg-gray-600 p-1 rounded text-xs">📋</button>
+                </div>
+                <p class="text-gray-300 text-sm">Conecta o repositório local ao GitHub</p>
+            </div>
+
+            <!-- Advanced Commands -->
+            <div class="command-card advanced bg-gradient-to-br from-slate-800 to-slate-900 p-6 rounded-xl shadow-lg transition-all duration-300 border border-slate-700">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-slate-200">Desfazer Commit</h3>
+                    <span class="bg-slate-600 text-xs px-2 py-1 rounded-full">AVANÇADO</span>
+                </div>
+                <div class="bg-gray-900 p-3 rounded-lg mb-3 relative">
+                    <code class="text-green-400 text-sm">git reset --soft HEAD~1</code>
+                    <button onclick="copyCommand('git reset --soft HEAD~1')" class="copy-btn absolute right-2 top-2 bg-gray-700 hover:bg-gray-600 p-1 rounded text-xs">📋</button>
+                </div>
+                <p class="text-gray-300 text-sm">Desfaz o último commit mantendo as alterações</p>
+            </div>
+
+            <div class="command-card advanced bg-gradient-to-br from-amber-800 to-amber-900 p-6 rounded-xl shadow-lg transition-all duration-300 border border-amber-700">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-amber-200">Stash (Guardar)</h3>
+                    <span class="bg-amber-600 text-xs px-2 py-1 rounded-full">AVANÇADO</span>
+                </div>
+                <div class="bg-gray-900 p-3 rounded-lg mb-3 relative">
+                    <code class="text-green-400 text-sm">git stash</code>
+                    <button onclick="copyCommand('git stash')" class="copy-btn absolute right-2 top-2 bg-gray-700 hover:bg-gray-600 p-1 rounded text-xs">📋</button>
+                </div>
+                <p class="text-gray-300 text-sm">Guarda temporariamente alterações não commitadas</p>
+            </div>
+
+            <div class="command-card advanced bg-gradient-to-br from-rose-800 to-rose-900 p-6 rounded-xl shadow-lg transition-all duration-300 border border-rose-700">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-rose-200">Recuperar Stash</h3>
+                    <span class="bg-rose-600 text-xs px-2 py-1 rounded-full">AVANÇADO</span>
+                </div>
+                <div class="bg-gray-900 p-3 rounded-lg mb-3 relative">
+                    <code class="text-green-400 text-sm">git stash pop</code>
+                    <button onclick="copyCommand('git stash pop')" class="copy-btn absolute right-2 top-2 bg-gray-700 hover:bg-gray-600 p-1 rounded text-xs">📋</button>
+                </div>
+                <p class="text-gray-300 text-sm">Recupera as alterações guardadas no stash</p>
+            </div>
+        </div>
+
+        <!-- Quick Tips -->
+        <div class="mt-12 bg-gradient-to-r from-gray-800 to-gray-900 p-8 rounded-xl border border-gray-700">
+            <h2 class="text-2xl font-bold mb-6 text-center text-gray-100">💡 Dicas Rápidas</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-gray-900 p-4 rounded-lg">
+                    <h3 class="font-semibold text-blue-400 mb-2">🚀 Fluxo Básico</h3>
+                    <p class="text-gray-300 text-sm">1. git add . → 2. git commit -m "mensagem" → 3. git push origin main</p>
+                </div>
+                <div class="bg-gray-900 p-4 rounded-lg">
+                    <h3 class="font-semibold text-green-400 mb-2">🌿 Trabalhar com Branches</h3>
+                    <p class="text-gray-300 text-sm">Sempre crie uma nova branch para features: git checkout -b nova-feature</p>
+                </div>
+                <div class="bg-gray-900 p-4 rounded-lg">
+                    <h3 class="font-semibold text-yellow-400 mb-2">📝 Mensagens de Commit</h3>
+                    <p class="text-gray-300 text-sm">Use mensagens claras: "Adiciona função de login" em vez de "fix"</p>
+                </div>
+                <div class="bg-gray-900 p-4 rounded-lg">
+                    <h3 class="font-semibold text-purple-400 mb-2">🔄 Antes de Push</h3>
+                    <p class="text-gray-300 text-sm">Sempre faça git pull antes de git push para evitar conflitos</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification -->
+        <div id="notification" class="fixed top-4 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg transform translate-x-full transition-transform duration-300">
+            Comando copiado! 📋
+        </div>
+    </div>
+
+    <script>
+        function filterCommands(category) {
+            const cards = document.querySelectorAll('.command-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            // Update button styles
+            buttons.forEach(btn => {
+                btn.classList.remove('active-filter', 'bg-purple-600');
+                btn.classList.add('bg-gray-600');
+            });
+            
+            event.target.classList.remove('bg-gray-600');
+            event.target.classList.add('bg-purple-600', 'active-filter');
+            
+            // Filter cards
+            cards.forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.style.display = 'block';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 100);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
+        function copyCommand(command) {
+            navigator.clipboard.writeText(command).then(() => {
+                showNotification();
+            });
+        }
+
+        function showNotification() {
+            const notification = document.getElementById('notification');
+            notification.classList.remove('translate-x-full');
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+            }, 2000);
+        }
+
+        // Initialize with smooth animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.command-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.3s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97852863a7c60cad',t:'MTc1NjczMzc5OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
